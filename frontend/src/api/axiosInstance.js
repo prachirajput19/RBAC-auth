@@ -1,7 +1,11 @@
 import axios from "axios";
 
+const defaultApiBaseUrl =
+  process.env.REACT_APP_API_URL ||
+  (process.env.NODE_ENV === "production" ? "/api" : "http://localhost:5000/api");
+
 const api = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || "http://localhost:5000/api",
+  baseURL: defaultApiBaseUrl,
 });
 
 // --- Request interceptor: attach access token to every request ---
@@ -55,7 +59,7 @@ api.interceptors.response.use(
 
       try {
         const { data } = await axios.post(
-          `${process.env.REACT_APP_API_URL || "http://localhost:5000/api"}/auth/refresh`,
+          `${defaultApiBaseUrl}/auth/refresh`,
           { refreshToken }
         );
         localStorage.setItem("accessToken", data.accessToken);
